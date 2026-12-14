@@ -47,5 +47,5 @@ add('</svg>')
 here = Path(__file__).parent
 svg = here / "hermes-fork-on-overwatch-mobile-3eafe4.v1.svg"
 svg.write_text("\n".join(out))
-import cairosvg  # noqa: E402
+import cairosvg
 cairosvg.svg2png(url=str(svg), write_to=str(here / "hermes-fork-on-overwatch-mobile-3eafe4.v1.png"), output_width=W * 3)
