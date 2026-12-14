@@ -1,0 +1,13 @@
+# File UUID: 1f3c61c4-2b9e-4f17-8d05-7a3e6c1b9f24
+schema: feature/v1
+kind: feature
+name: hermes-on-overwatch
+feature_id: 1f3c61
+date: 2026-12-14
+title: "Hermes fork on Overwatch + OCP"
+summary: "Fork deltas F3 (agent launcher) and F4 (uploads via ocpfs) that put Hermes agents in OCP guests, mapped to the canonical architecture."
+tiers: [api, agent, docs]
+components: [hermes_cli/web_server_chat, hermes_cli/web_routers/uploads, hermes_cli/ocpfs_uploads, tui_gateway/prompt_attachments]
+journey: none
+canonical: andrewhopper/overwatch docs/ARCHITECTURE.md (PR 72)
+builds_on: andrewhopper/overwatch PR 37 (design), PR 38 (slice 1), PR 48 (guest runtime)

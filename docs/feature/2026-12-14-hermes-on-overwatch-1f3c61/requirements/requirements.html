@@ -1,0 +1,17 @@
+<!-- File UUID: 1f3c61a8-1e6d-4f74-c3fa-5b8d4a1e2f69 -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Requirements 1f3c61</title>
+<style>body{font:16px/1.5 Inter,sans-serif;max-width:760px;margin:32px auto;padding:0 16px}td,th{border:1px solid #999;padding:4px 8px}table{border-collapse:collapse}</style></head>
+<body><h1>Hermes fork on Overwatch: requirements</h1>
+<p>Asset: requirements · 1f3c61 · v1 · 2026-12-14</p>
+<h2>Functional</h2><table><tr><th>Id</th><th>Requirement</th><th>Status</th></tr>
+<tr><td>FR1</td><td>With HERMES_AGENT_LAUNCHER set, dashboard chat runs the launcher, not an in-process agent</td><td>built (F3)</td></tr>
+<tr><td>FR2</td><td>With an export root set, each browser upload is also published to the ocpfs export and the receipt carries a ref</td><td>built (F4)</td></tr>
+<tr><td>FR3</td><td>A guest with an uploads mount attaches a file from its own mount by ref</td><td>built (F4)</td></tr>
+<tr><td>FR4</td><td>Dashboard lists sessions stored in guests</td><td>next</td></tr>
+<tr><td>FR5</td><td>Structured chat events instead of terminal bytes</td><td>next</td></tr></table>
+<h2>Non-functional</h2><table><tr><th>Id</th><th>Requirement</th></tr>
+<tr><td>NFR1</td><td>Every delta is off by default; unset env means upstream behavior</td></tr>
+<tr><td>NFR2</td><td>The guest never trusts dashboard paths: path stays inside the mount, no symlinks, size and sha256 match</td></tr>
+<tr><td>NFR3</td><td>Upload size cap unchanged (WEBAPP_ATTACHMENT_MAX_BYTES)</td></tr>
+<tr><td>NFR4</td><td>ocpfs_uploads uses the standard library only, so guests need no web stack</td></tr></table>
+</body></html>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="800" viewBox="0 0 1440 800" font-family="Inter, DejaVu Sans, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1440" height="800" fill="#fafaf7"/>
+<text x="32" y="44" font-size="24" font-weight="700" fill="#111111">Hermes fork on Overwatch + OCP: four seams</text>
+<text x="32" y="70" font-size="15" fill="#444444">Fork andrewhopper/hermes-agent-on-air, branch claude/hermes-on-overwatch. Canonical: overwatch docs/ARCHITECTURE.md</text>
+<rect id="n1" x="32" y="100" width="344" height="470" rx="6" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="44" y="124" font-size="16" font-weight="700" fill="#111111">1 UI box: Hermes dashboard</text>
+<rect id="n1.1" x="52" y="150" width="304" height="90" rx="6" fill="#ffffff" stroke="#b3470f" stroke-width="2"/>
+<text x="64" y="174" font-size="16" font-weight="700" fill="#111111">1.1 F3 launcher seam</text>
+<text x="64" y="196" font-size="14" fill="#444444">HERMES_AGENT_LAUNCHER</text>
+<text x="64" y="216" font-size="14" fill="#444444">chat runs `ocp run`, not the agent</text>
+<rect id="n1.2" x="52" y="260" width="304" height="90" rx="6" fill="#ffffff" stroke="#b3470f" stroke-width="2"/>
+<text x="64" y="284" font-size="16" font-weight="700" fill="#111111">1.2 F4 upload publish</text>
+<text x="64" y="306" font-size="14" fill="#444444">copy to ocpfs export</text>
+<text x="64" y="326" font-size="14" fill="#444444">receipt gets an ocpfs ref</text>
+<rect id="n1.3" x="52" y="370" width="304" height="90" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="64" y="394" font-size="16" font-weight="700" fill="#111111">1.3 Session list (next)</text>
+<text x="64" y="416" font-size="14" fill="#444444">read guest state.db through</text>
+<text x="64" y="436" font-size="14" fill="#444444">the /memory export, read-only</text>
+<rect id="n1.4" x="52" y="480" width="304" height="70" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="64" y="504" font-size="16" font-weight="700" fill="#111111">1.4 Auth (next)</text>
+<text x="64" y="526" font-size="14" fill="#444444">shared broker sign-in + OBO grant</text>
+<rect id="n2" x="548" y="100" width="344" height="470" rx="6" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="560" y="124" font-size="16" font-weight="700" fill="#111111">2 AEH node</text>
+<rect id="n2.1" x="568" y="150" width="304" height="90" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="580" y="174" font-size="16" font-weight="700" fill="#111111">2.1 ocp-hostd</text>
+<text x="580" y="196" font-size="14" fill="#444444">places one guest per session</text>
+<text x="580" y="216" font-size="14" fill="#444444">mounts /workspace /memory /uploads</text>
+<rect id="n2.2" x="568" y="260" width="304" height="90" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="580" y="284" font-size="16" font-weight="700" fill="#111111">2.2 ocpfs export hermes-uploads</text>
+<text x="580" y="306" font-size="14" fill="#444444">storage gateway backed (spec 5.3)</text>
+<text x="580" y="326" font-size="14" fill="#444444">UI writes, guest reads ro</text>
+<rect id="n2.3" x="568" y="370" width="304" height="90" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="580" y="394" font-size="16" font-weight="700" fill="#111111">2.3 overwatchd</text>
+<text x="580" y="416" font-size="14" fill="#444444">local socket: hook events, e-stop</text>
+<text x="580" y="436" font-size="14" fill="#444444">one outbound link to owgateway</text>
+<rect id="n3" x="1064" y="100" width="344" height="470" rx="6" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1076" y="124" font-size="16" font-weight="700" fill="#111111">3 AE2 guest (OCP container)</text>
+<rect id="n3.1" x="1084" y="150" width="304" height="90" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="1096" y="174" font-size="16" font-weight="700" fill="#111111">3.1 Hermes TUI + agent</text>
+<text x="1096" y="196" font-size="14" fill="#444444">image hermes, entrypoint @default</text>
+<text x="1096" y="216" font-size="14" fill="#444444">terminal tools run here</text>
+<rect id="n3.2" x="1084" y="260" width="304" height="90" rx="6" fill="#ffffff" stroke="#b3470f" stroke-width="2"/>
+<text x="1096" y="284" font-size="16" font-weight="700" fill="#111111">3.2 F4 redeem</text>
+<text x="1096" y="306" font-size="14" fill="#444444">HERMES_OCPFS_UPLOADS_MOUNT</text>
+<text x="1096" y="326" font-size="14" fill="#444444">checks path, size, sha256</text>
+<rect id="n3.3" x="1084" y="370" width="304" height="90" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="1096" y="394" font-size="16" font-weight="700" fill="#111111">3.3 state.db (SQLite)</text>
+<text x="1096" y="416" font-size="14" fill="#444444">HERMES_HOME on /memory</text>
+<text x="1096" y="436" font-size="14" fill="#444444">no new DB provider</text>
+<rect id="n3.4" x="1084" y="480" width="304" height="70" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="1096" y="504" font-size="16" font-weight="700" fill="#111111">3.4 Hermes hook</text>
+<text x="1096" y="526" font-size="14" fill="#444444">Pre/PostToolUse to overwatchd</text>
+<rect id="n4" x="548" y="610" width="860" height="120" rx="6" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="560" y="634" font-size="16" font-weight="700" fill="#111111">4 overwatch-control</text>
+<rect id="n4.1" x="568" y="650" width="400" height="64" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="580" y="674" font-size="16" font-weight="700" fill="#111111">4.1 owgateway</text>
+<text x="580" y="696" font-size="14" fill="#444444">gRPC edge, nodes dial out</text>
+<rect id="n4.2" x="988" y="650" width="400" height="64" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="1000" y="674" font-size="16" font-weight="700" fill="#111111">4.2 broker (Valkey)</text>
+<text x="1000" y="696" font-size="14" fill="#444444">ocp.container.run, ocp.io.*</text>
+<line x1="356" y1="195" x2="568" y2="195" stroke="#222222" stroke-width="2" marker-end="url(#a)"/>
+<text x="400" y="185" font-size="14" font-weight="600" fill="#111111">(1) ocp run</text>
+<line x1="872" y1="195" x2="1084" y2="195" stroke="#222222" stroke-width="2" marker-end="url(#a)"/>
+<text x="912" y="185" font-size="14" font-weight="600" fill="#111111">(2) start guest</text>
+<line x1="356" y1="305" x2="568" y2="305" stroke="#222222" stroke-width="2" marker-end="url(#a)"/>
+<text x="392" y="295" font-size="14" font-weight="600" fill="#111111">(3) publish file</text>
+<line x1="872" y1="305" x2="1084" y2="305" stroke="#222222" stroke-width="2" marker-end="url(#a)"/>
+<text x="920" y="295" font-size="14" font-weight="600" fill="#111111">(4) ro mount</text>
+<line x1="1084" y1="515" x2="872" y2="440" stroke="#222222" stroke-width="2" marker-end="url(#a)"/>
+<text x="920" y="500" font-size="14" font-weight="600" fill="#111111">(5) hook events</text>
+<line x1="768" y1="460" x2="768" y2="650" stroke="#222222" stroke-width="2" marker-end="url(#a)"/>
+<text x="780" y="590" font-size="14" font-weight="600" fill="#111111">(6) events up</text>
+<text x="32" y="780" font-size="13" fill="#444444">Asset: hermes-fork-on-overwatch · 3eafe4 · v1 · 2026-12-14 · accent = fork deltas in this PR</text>
+</svg>

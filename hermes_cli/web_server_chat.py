@@ -579,6 +579,15 @@ def _resolve_chat_argv(
     # Without the attach URL, gatewayClient bootstraps through the profile's own
     # gateway (ui-tui/scripts/gateway_bootstrap.py) under the HERMES_HOME set above;
     # it never spawns a standalone `tui_gateway.entry` writer.
+    # Fork delta F3 (Overwatch): with an agent launcher configured, the agent does not run in
+    # this process. The TUI is handed to the launcher, which places it on an execution node;
+    # the TUI then boots its own gateway (and agent) there, under the node's HERMES_HOME.
+    launcher = os.environ.get("HERMES_AGENT_LAUNCHER", "").strip()
+    if launcher:
+        import shlex
+
+        return [*shlex.split(launcher), "--", *argv], str(cwd) if cwd else None, env
+
     if profile_dir is None and (gateway_ws_url := _build_gateway_ws_url()):
         env["HERMES_TUI_GATEWAY_URL"] = gateway_ws_url
 
