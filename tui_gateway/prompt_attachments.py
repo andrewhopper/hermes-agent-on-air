@@ -250,6 +250,16 @@ def _stage_browser_file_attachment(session: dict, staged_upload: object, name: s
     the copy is the native Desktop's out-of-workspace file attach, capped at the browser limit.
     """
     from hermes_constants import WEBAPP_ATTACHMENT_MAX_BYTES
+    from hermes_cli import ocpfs_uploads
+
+    if ocpfs_uploads.redeem_enabled() and ocpfs_uploads.has_ref(staged_upload):
+        # Fork delta F4 (Overwatch): this agent runs in an OCP guest; read the upload from the
+        # read-only ocpfs mount, never from the dashboard's paths.
+        source = ocpfs_uploads.resolve(staged_upload["ocpfs"], WEBAPP_ATTACHMENT_MAX_BYTES)
+        return _stage_session_file_attachment(
+            session, raw_path=str(source), data_url="", name=name,
+            max_bytes=WEBAPP_ATTACHMENT_MAX_BYTES, staged=True)
+
     from hermes_cli.staged_uploads import parse_staged_upload, resolve_staged_upload
 
     raw_home, raw_path = parse_staged_upload(staged_upload)

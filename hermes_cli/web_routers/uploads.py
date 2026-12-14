@@ -52,4 +52,10 @@ async def upload_chat_file(
     result = {"ok": True, "path": str(target), "size": total}
     if descriptor := await asyncio.to_thread(staged_upload_descriptor, target, profile_home):
         result["staged_upload"] = descriptor
+    # Fork delta F4 (Overwatch): also publish into the ocpfs export the agent's guest mounts.
+    from hermes_cli import ocpfs_uploads
+
+    if ocpfs_uploads.publish_enabled():
+        ref = await asyncio.to_thread(ocpfs_uploads.publish, target, profile_home)
+        result.setdefault("staged_upload", {})["ocpfs"] = ref
     return result
