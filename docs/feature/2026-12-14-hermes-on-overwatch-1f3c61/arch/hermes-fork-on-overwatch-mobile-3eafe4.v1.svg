@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="1268" viewBox="0 0 430 1268" font-family="Inter, DejaVu Sans, sans-serif">
+<rect width="430" height="1268" fill="#fafaf7"/>
+<text x="16" y="40" font-size="21" font-weight="700" fill="#111111">Hermes fork on Overwatch</text>
+<text x="16" y="68" font-size="16" fill="#444444">Four seams. Accent = this PR.</text>
+<rect id="n1" x="16" y="96" width="398" height="260" rx="6" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="28" y="124" font-size="17" font-weight="700" fill="#111111">1 UI box: Hermes dashboard</text>
+<rect id="n1.1" x="28" y="140" width="374" height="44" rx="6" fill="#ffffff" stroke="#b3470f" stroke-width="2"/>
+<text x="40" y="168" font-size="16" fill="#111111">1.1 F3 launcher seam</text>
+<rect id="n1.2" x="28" y="192" width="374" height="44" rx="6" fill="#ffffff" stroke="#b3470f" stroke-width="2"/>
+<text x="40" y="220" font-size="16" fill="#111111">1.2 F4 upload publish</text>
+<rect id="n1.3" x="28" y="244" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="272" font-size="16" fill="#111111">1.3 Session list (next)</text>
+<rect id="n1.4" x="28" y="296" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="324" font-size="16" fill="#111111">1.4 Auth (next)</text>
+<rect id="n2" x="16" y="372" width="398" height="208" rx="6" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="28" y="400" font-size="17" font-weight="700" fill="#111111">2 AEH node</text>
+<rect id="n2.1" x="28" y="416" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="444" font-size="16" fill="#111111">2.1 ocp-hostd</text>
+<rect id="n2.2" x="28" y="468" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="496" font-size="16" fill="#111111">2.2 ocpfs export hermes-uploads</text>
+<rect id="n2.3" x="28" y="520" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="548" font-size="16" fill="#111111">2.3 overwatchd</text>
+<rect id="n3" x="16" y="596" width="398" height="260" rx="6" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="28" y="624" font-size="17" font-weight="700" fill="#111111">3 AE2 guest (OCP container)</text>
+<rect id="n3.1" x="28" y="640" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="668" font-size="16" fill="#111111">3.1 Hermes TUI + agent</text>
+<rect id="n3.2" x="28" y="692" width="374" height="44" rx="6" fill="#ffffff" stroke="#b3470f" stroke-width="2"/>
+<text x="40" y="720" font-size="16" fill="#111111">3.2 F4 redeem</text>
+<rect id="n3.3" x="28" y="744" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="772" font-size="16" fill="#111111">3.3 state.db (SQLite) on /memory</text>
+<rect id="n3.4" x="28" y="796" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="824" font-size="16" fill="#111111">3.4 Hermes hook</text>
+<rect id="n4" x="16" y="872" width="398" height="156" rx="6" fill="none" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="28" y="900" font-size="17" font-weight="700" fill="#111111">4 overwatch-control</text>
+<rect id="n4.1" x="28" y="916" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="944" font-size="16" fill="#111111">4.1 owgateway</text>
+<rect id="n4.2" x="28" y="968" width="374" height="44" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="40" y="996" font-size="16" fill="#111111">4.2 broker (Valkey)</text>
+<text x="16" y="1056" font-size="17" font-weight="700" fill="#111111">Flow</text>
+<text x="16" y="1084" font-size="16" fill="#111111">(1) 1.1 to 2.1: ocp run</text>
+<text x="16" y="1108" font-size="16" fill="#111111">(2) 2.1 to 3.1: start guest</text>
+<text x="16" y="1132" font-size="16" fill="#111111">(3) 1.2 to 2.2: publish file</text>
+<text x="16" y="1156" font-size="16" fill="#111111">(4) 2.2 to 3.2: ro mount</text>
+<text x="16" y="1180" font-size="16" fill="#111111">(5) 3.4 to 2.3: hook events</text>
+<text x="16" y="1204" font-size="16" fill="#111111">(6) 2.3 to 4.1: events up</text>
+<text x="12" y="1256" font-size="13" fill="#444444">Asset: hermes-fork-on-overwatch · 3eafe4 · v1 · 2026-12-14</text>
+</svg>

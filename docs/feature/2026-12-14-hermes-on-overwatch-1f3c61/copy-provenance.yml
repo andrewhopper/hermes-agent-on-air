@@ -1,0 +1,12 @@
+# File UUID: 1f3c61b9-2f7e-4a85-d40b-6c9e5b2f3a70
+# User-visible strings added by this feature. Status: llm-gen -> reviewed -> approved -> human-written
+strings:
+  - {key: ocpfs.no_mount, text: "this agent has no ocpfs uploads mount", file: hermes_cli/ocpfs_uploads.py, status: llm-gen}
+  - {key: ocpfs.invalid_ref, text: "invalid ocpfs upload ref", file: hermes_cli/ocpfs_uploads.py, status: llm-gen}
+  - {key: ocpfs.outside_export, text: "ocpfs upload ref is outside its export", file: hermes_cli/ocpfs_uploads.py, status: llm-gen}
+  - {key: ocpfs.not_regular, text: "ocpfs upload is not a regular file", file: hermes_cli/ocpfs_uploads.py, status: llm-gen}
+  - {key: ocpfs.too_large, text: "ocpfs upload exceeds the browser attachment size limit", file: hermes_cli/ocpfs_uploads.py, status: llm-gen, note: "mirrors upstream staged_uploads wording"}
+  - {key: ocpfs.mismatch, text: "ocpfs upload does not match its ref; select the file again", file: hermes_cli/ocpfs_uploads.py, status: llm-gen, note: "mirrors upstream 'select the file again'"}
+imagery:
+  - {file: arch/hermes-fork-on-overwatch-3eafe4.v1.png, source: arch/gen_arch-3eafe4.v1.py, status: llm-gen}
+  - {file: arch/hermes-fork-on-overwatch-mobile-3eafe4.v1.png, source: arch/gen_arch-mobile-3eafe4.v1.py, status: llm-gen}
